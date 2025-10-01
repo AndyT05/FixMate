@@ -1,10 +1,10 @@
 import React from "react";
-import PostList from "../components/PostList";
+import PostPage from "./PostPage";
 
 const Home = () => {
   return (
     <div className="pt-20">
-      <PostList />
+      <PostPage />
     </div>
   );
 };

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { Button } from "@/components/ui/button";
 
-const Navbar = () => {
+const Navbar = ({ darkMode, setDarkMode }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { session, signInWithGitHub, signOut } = useAuth();
 
@@ -39,7 +39,7 @@ const Navbar = () => {
                     </span>
                   </div>
                 )}
-                <Button onClick={signOut} variant="destructive">
+                <Button onClick={signOut} variant="destructive" size="sm">
                   {" "}
                   Sign Out
                 </Button>
@@ -98,6 +98,14 @@ const Navbar = () => {
             </div>
           </div>
         )}
+
+        {/* Dark Mode Toggle */}
+        <button
+          onClick={() => setDarkMode((prev) => !prev)}
+          className="ml-4 px-3 py-1 rounded bg-gray-700 text-white"
+        >
+          {darkMode ? "Light Mode" : "Dark Mode"}
+        </button>
       </div>
     </div>
   );

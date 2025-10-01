@@ -11,25 +11,47 @@ const CreatePost = () => {
     e.preventDefault();
     setIsPending(true);
 
-    let imagePath = null;
+    let imagePublicUrl = null;
     if (imageFile) {
+      // Upload image to Supabase storage
       const filePath = `${Date.now()}_${imageFile.name}`;
       const { error: uploadError } = await supabase.storage
         .from("fixmate_images")
         .upload(filePath, imageFile);
+
+      console.log("Upload filePath:", filePath);
 
       if (uploadError) {
         setIsPending(false);
         console.error("Error uploading image:", uploadError.message);
         return;
       }
-      imagePath = filePath;
+
+      // Get public URL for the uploaded image
+      const { data: publicURLData, error: urlError } = await supabase.storage
+        .from("fixmate_images")
+        .getPublicUrl(filePath);
+
+      console.log("Public URL response:", publicURLData);
+
+      if (urlError || !publicURLData?.publicUrl) {
+        setIsPending(false);
+        console.error(
+          "Error getting public URL:",
+          urlError?.message,
+          publicURLData
+        );
+        return;
+      }
+
+      imagePublicUrl = publicURLData.publicUrl;
+      console.log("Image uploaded successfully:", imagePublicUrl);
     }
 
     // Insert post into Supabase
     const { error } = await supabase
       .from("fixmate_table")
-      .insert([{ title, content, image: imagePath }]);
+      .insert([{ title, content, image_url: imagePublicUrl }]);
     setIsPending(false);
     if (!error) {
       setTitle("");
