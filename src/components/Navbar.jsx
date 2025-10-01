@@ -2,8 +2,9 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { Button } from "@/components/ui/button";
+import { ModeToggle } from "./ModeToggle";
 
-const Navbar = ({ darkMode, setDarkMode }) => {
+const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { session, signInWithGitHub, signOut } = useAuth();
 
@@ -50,6 +51,10 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                 Sign In With GitHub
               </Button>
             )}
+          </div>
+          {/* Dark Mode Toggle */}
+          <div className="ml-4">
+            <ModeToggle />
           </div>
         </div>
 
@@ -98,14 +103,6 @@ const Navbar = ({ darkMode, setDarkMode }) => {
             </div>
           </div>
         )}
-
-        {/* Dark Mode Toggle */}
-        <button
-          onClick={() => setDarkMode((prev) => !prev)}
-          className="ml-4 px-3 py-1 rounded bg-gray-700 text-white"
-        >
-          {darkMode ? "Light Mode" : "Dark Mode"}
-        </button>
       </div>
     </div>
   );

@@ -69,7 +69,7 @@ const CreatePost = () => {
       <form className="max-w-sm mx-auto" onSubmit={handleSubmit}>
         <div className="mb-5">
           <label
-            htmlFor="email"
+            htmlFor="title"
             className="block mb-2 text-sm font-medium text-white"
           >
             Title
