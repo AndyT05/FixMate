@@ -1,9 +1,9 @@
-import PostPage from "./PostPage";
+import PostContent from "@/components/PostContent";
 
 const Home = () => {
   return (
     <div className="pt-20">
-      <PostPage />
+      <PostContent />
     </div>
   );
 };

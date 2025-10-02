@@ -1,11 +1,15 @@
 import { useState } from "react";
 import supabase from "../supabase-client";
+import { useAuth } from "../context/AuthContext";
+import { Button } from "./ui/button";
 
 const CreatePost = () => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [isPending, setIsPending] = useState(false);
   const [imageFile, setImageFile] = useState(null);
+
+  const { session, signInWithGitHub } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -49,9 +53,14 @@ const CreatePost = () => {
     }
 
     // Insert post into Supabase
-    const { error } = await supabase
-      .from("fixmate_table")
-      .insert([{ title, content, image_url: imagePublicUrl }]);
+    const { error } = await supabase.from("fixmate_table").insert([
+      {
+        title,
+        content,
+        image_url: imagePublicUrl,
+        avatar_url: session?.user?.user_metadata?.avatar_url || null,
+      },
+    ]);
     setIsPending(false);
     if (!error) {
       setTitle("");
@@ -64,13 +73,16 @@ const CreatePost = () => {
     }
   };
 
-  return (
+  return session ? (
     <div>
-      <form className="max-w-sm mx-auto" onSubmit={handleSubmit}>
+      <form
+        className="max-w-sm md:max-w-xl lg:max-w-2xl mx-auto"
+        onSubmit={handleSubmit}
+      >
         <div className="mb-5">
           <label
             htmlFor="title"
-            className="block mb-2 text-sm font-medium text-white"
+            className="block mb-2 text-sm font-medium dark:text-white"
           >
             Title
           </label>
@@ -87,12 +99,12 @@ const CreatePost = () => {
         <div className="mb-5">
           <label
             htmlFor="content"
-            className="block mb-2 text-sm font-medium text-white"
+            className="block mb-2 text-sm font-medium dark:text-white"
           >
             Description
           </label>
           <textarea
-            rows={5}
+            rows={20}
             id="content"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Write your post content here..."
@@ -123,6 +135,11 @@ const CreatePost = () => {
           {isPending ? "Creating..." : "Create Post"}
         </button>
       </form>
+    </div>
+  ) : (
+    <div>
+      <p>Please sign in to create a post.</p>
+      <Button onClick={signInWithGitHub}>Sign in with GitHub</Button>
     </div>
   );
 };

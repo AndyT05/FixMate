@@ -11,9 +11,11 @@ const Navbar = () => {
   return (
     <div className="fixed w-full bg-gray-700 text-gray-400 backdrop-blur-lg py-4 px-6 border-b border-gray-700">
       <div className="flex items-center justify-between">
-        <Link to="/" className="text-xl font-bold text-blue-500">
-          FixMate
-        </Link>
+        <div>
+          <Link to="/" className="text-xl font-bold text-blue-500">
+            FixMate
+          </Link>
+        </div>
 
         {/* Desktop Menu */}
         <div className="hidden md:flex  items-center ">
